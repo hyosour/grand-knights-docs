@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확률 정보 - Grand Knights(그랜드 나이츠)</title>
+<style>
+:root { --paper: #f7f3ea; --card: #fffdf8; --ink: #2a2622; --soft: #6b635a; --line: #ddd3c2; --accent: #8c2f24; --head: #efe7d6; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1b1917; --card: #24211e; --ink: #ece6da; --soft: #a79e92; --line: #3c3732; --accent: #e08a78; --head: #2e2a26; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site div, main, footer.site div { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header.site a { display: inline-block; padding: 14px 0; color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+main { padding-top: 8px; padding-bottom: 56px; }
+h1 { font-size: 1.7rem; line-height: 1.3; margin: 28px 0 12px; }
+h2 { font-size: 1.2rem; line-height: 1.4; margin: 40px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.02rem; margin: 28px 0 8px; color: var(--accent); }
+p, ul, ol { margin: 10px 0; }
+ul, ol { padding-left: 1.3em; }
+li { margin: 5px 0; }
+a { color: var(--accent); }
+blockquote { margin: 16px 0; padding: 4px 16px; background: var(--card); border-left: 3px solid var(--accent); color: var(--soft); border-radius: 0 6px 6px 0; }
+.table { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.5; }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--head); font-weight: 700; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.toc { margin: 16px 0 8px; padding: 10px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+details.toc summary { cursor: pointer; font-weight: 700; }
+details.toc ol { margin: 8px 0 4px; }
+footer.site { border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+footer.site div { padding-top: 18px; padding-bottom: 28px; }
+footer.site a { color: var(--soft); margin-right: 14px; white-space: nowrap; }
+footer.site p { margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<header class="site"><div><a href="index.html">Grand Knights(그랜드 나이츠)</a></div></header>
+<main>
+<h1>확률 정보</h1>
+<details class="toc"><summary>목차</summary>
+<ol>
+<li><a href="#s1">장비·장신구 소환</a></li>
+<li><a href="#s2">스킬 소환</a></li>
+<li><a href="#s3">신수 소환</a></li>
+</ol>
+</details>
+<p>이 표는 게임이 소환에 실제로 쓰는 확률 데이터에서 그대로 만든 것입니다. 게임 안에서는 상점의 소환 탭과 신수 탭의 [확률 보기]에서 같은 확률을 볼 수 있습니다. 확률이 바뀌면 이 페이지와 게임 안의 표가 함께 바뀝니다.</p>
+<ul>
+<li>이 페이지를 만든 날: 2026-12-08</li>
+<li>문의: <a href="mailto:support@framex-studio.com">support@framex-studio.com</a></li>
+</ul>
+<ul>
+<li>데이터 버전: PRD 1.11 / 밸런스 1.11-k</li>
+<li>장비·장신구·스킬 소환은 다이아로, 신수 소환은 소환석으로 합니다. 현금으로 직접 사는 확률형 상품은 없습니다.</li>
+<li>아래 확률은 천장이 적용되지 않은 회차의 확률입니다.</li>
+<li>천장: 무기 소환과 장신구 소환은 각각, 전설 이상이 299회 연속으로 나오지 않으면 300번째 소환에서 전설 이상이 확정으로 나옵니다. 전설 이상이 나오면 횟수는 0부터 다시 셉니다. 광고·소환권 소환도 횟수에 포함합니다.</li>
+<li>확정 회차에 나오는 장비: 플레이 중인 기사의 도감에 아직 없는 전설 장비 중 가장 낮은 단계입니다. 전설 장비를 모두 가졌으면 그 소환 레벨의 전설 이상 확률의 비율대로 등급을 뽑고(해당 확률이 모두 0%이면 전설), 등급 안의 단계는 아래 표와 같은 확률로 뽑습니다.</li>
+<li>스킬 소환에는 천장이 없으며 매 회 독립 시행입니다. 신수 소환도 같습니다.</li>
+<li>소환 레벨은 누적 소환 횟수로 오르고, 레벨에 따라 확률이 바뀝니다. 무기·장신구·스킬·신수의 소환 레벨은 따로이며 계정 공유입니다.</li>
+<li>가격: 장비·장신구 1회 50 / 11회 500 다이아, 스킬 1회 150 / 11회 1500 다이아</li>
+</ul>
+<h2 id="s1">장비·장신구 소환</h2>
+<p>무기와 장신구는 같은 확률표를 씁니다. 개별 확률 = 등급 확률 × 등급 안 단계 확률.</p>
+<h3>소환 레벨 1 (누적 0회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">80.0000%</td></tr>
+<tr><td>고급</td><td class="num">18.0000%</td></tr>
+<tr><td>희귀</td><td class="num">2.0000%</td></tr>
+<tr><td>영웅</td><td class="num">0.0000%</td></tr>
+<tr><td>전설</td><td class="num">0.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">32.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">20.0000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">14.4000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">8.8000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">4.8000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">7.2000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">4.5000%</td></tr>
+<tr><td>고급 3등급</td><td class="num">3.2400%</td></tr>
+<tr><td>고급 2등급</td><td class="num">1.9800%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.0800%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">1.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">0.6000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">0.3000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">0.1000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">0.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">0.0000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 2 (누적 100회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">70.0000%</td></tr>
+<tr><td>고급</td><td class="num">25.0000%</td></tr>
+<tr><td>희귀</td><td class="num">4.5000%</td></tr>
+<tr><td>영웅</td><td class="num">0.5000%</td></tr>
+<tr><td>전설</td><td class="num">0.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">28.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">17.5000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">12.6000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">7.7000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">4.2000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">10.0000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">6.2500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">4.5000%</td></tr>
+<tr><td>고급 2등급</td><td class="num">2.7500%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.5000%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">2.2500%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">1.3500%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">0.6750%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">0.2250%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">0.2500%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">0.1500%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">0.0750%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.0250%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 3 (누적 300회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">60.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td></tr>
+<tr><td>희귀</td><td class="num">8.5000%</td></tr>
+<tr><td>영웅</td><td class="num">1.5000%</td></tr>
+<tr><td>전설</td><td class="num">0.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">24.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">15.0000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">10.8000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">6.6000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">3.6000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">12.0000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">7.5000%</td></tr>
+<tr><td>고급 3등급</td><td class="num">5.4000%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.3000%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.8000%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">4.2500%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">2.5500%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">1.2750%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">0.4250%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">0.7500%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">0.4500%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">0.2250%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.0750%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 4 (누적 700회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">50.0000%</td></tr>
+<tr><td>고급</td><td class="num">33.0000%</td></tr>
+<tr><td>희귀</td><td class="num">13.5000%</td></tr>
+<tr><td>영웅</td><td class="num">3.3000%</td></tr>
+<tr><td>전설</td><td class="num">0.2000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">20.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">12.5000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">9.0000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">5.5000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">3.0000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">13.2000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">8.2500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">5.9400%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.6300%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.9800%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">6.7500%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">4.0500%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">2.0250%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">0.6750%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">1.6500%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">0.9900%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">0.4950%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.1650%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.1200%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.0600%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.0200%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 5 (누적 1,500회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">40.0000%</td></tr>
+<tr><td>고급</td><td class="num">35.0000%</td></tr>
+<tr><td>희귀</td><td class="num">18.5000%</td></tr>
+<tr><td>영웅</td><td class="num">6.0000%</td></tr>
+<tr><td>전설</td><td class="num">0.5000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">16.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">10.0000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">7.2000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">4.4000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">2.4000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">14.0000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">8.7500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">6.3000%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.8500%</td></tr>
+<tr><td>고급 1등급</td><td class="num">2.1000%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">9.2500%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">5.5500%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">2.7750%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">0.9250%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">3.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">1.8000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">0.9000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.3000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.3000%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.1500%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.0500%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 6 (누적 3,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">30.0000%</td></tr>
+<tr><td>고급</td><td class="num">37.0000%</td></tr>
+<tr><td>희귀</td><td class="num">24.0000%</td></tr>
+<tr><td>영웅</td><td class="num">8.0000%</td></tr>
+<tr><td>전설</td><td class="num">1.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">12.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">7.5000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">5.4000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">3.3000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">1.8000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">14.8000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">9.2500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">6.6600%</td></tr>
+<tr><td>고급 2등급</td><td class="num">4.0700%</td></tr>
+<tr><td>고급 1등급</td><td class="num">2.2200%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">12.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">7.2000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">3.6000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">1.2000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">4.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">2.4000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">1.2000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.4000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">0.6000%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.3000%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.1000%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0000%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 7 (누적 6,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">22.0000%</td></tr>
+<tr><td>고급</td><td class="num">36.0000%</td></tr>
+<tr><td>희귀</td><td class="num">28.0000%</td></tr>
+<tr><td>영웅</td><td class="num">11.5000%</td></tr>
+<tr><td>전설</td><td class="num">2.4000%</td></tr>
+<tr><td>신화</td><td class="num">0.1000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">8.8000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">5.5000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">3.9600%</td></tr>
+<tr><td>일반 2등급</td><td class="num">2.4200%</td></tr>
+<tr><td>일반 1등급</td><td class="num">1.3200%</td></tr>
+<tr><td>고급 5등급</td><td class="num">14.4000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">9.0000%</td></tr>
+<tr><td>고급 3등급</td><td class="num">6.4800%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.9600%</td></tr>
+<tr><td>고급 1등급</td><td class="num">2.1600%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">14.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">8.4000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">4.2000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">1.4000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">5.7500%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">3.4500%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">1.7250%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.5750%</td></tr>
+<tr><td>전설 3등급</td><td class="num">1.4400%</td></tr>
+<tr><td>전설 2등급</td><td class="num">0.7200%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.2400%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.0750%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0250%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 8 (누적 12,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">15.0000%</td></tr>
+<tr><td>고급</td><td class="num">33.0000%</td></tr>
+<tr><td>희귀</td><td class="num">32.0000%</td></tr>
+<tr><td>영웅</td><td class="num">16.0000%</td></tr>
+<tr><td>전설</td><td class="num">3.8000%</td></tr>
+<tr><td>신화</td><td class="num">0.1900%</td></tr>
+<tr><td>고대</td><td class="num">0.0100%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">6.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">3.7500%</td></tr>
+<tr><td>일반 3등급</td><td class="num">2.7000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">1.6500%</td></tr>
+<tr><td>일반 1등급</td><td class="num">0.9000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">13.2000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">8.2500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">5.9400%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.6300%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.9800%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">16.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">9.6000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">4.8000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">1.6000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">8.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">4.8000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">2.4000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">0.8000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">2.2800%</td></tr>
+<tr><td>전설 2등급</td><td class="num">1.1400%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.3800%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.1425%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0475%</td></tr>
+<tr><td>고대</td><td class="num">0.0100%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 9 (누적 24,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">10.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td></tr>
+<tr><td>희귀</td><td class="num">34.0000%</td></tr>
+<tr><td>영웅</td><td class="num">20.0000%</td></tr>
+<tr><td>전설</td><td class="num">5.6000%</td></tr>
+<tr><td>신화</td><td class="num">0.3700%</td></tr>
+<tr><td>고대</td><td class="num">0.0300%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">4.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">2.5000%</td></tr>
+<tr><td>일반 3등급</td><td class="num">1.8000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">1.1000%</td></tr>
+<tr><td>일반 1등급</td><td class="num">0.6000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">12.0000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">7.5000%</td></tr>
+<tr><td>고급 3등급</td><td class="num">5.4000%</td></tr>
+<tr><td>고급 2등급</td><td class="num">3.3000%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.8000%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">17.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">10.2000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">5.1000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">1.7000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">10.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">6.0000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">3.0000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">1.0000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">3.3600%</td></tr>
+<tr><td>전설 2등급</td><td class="num">1.6800%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.5600%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.2775%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.0925%</td></tr>
+<tr><td>고대</td><td class="num">0.0300%</td></tr>
+</tbody>
+</table></div>
+<h3>소환 레벨 10 (누적 48,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">5.0000%</td></tr>
+<tr><td>고급</td><td class="num">27.0000%</td></tr>
+<tr><td>희귀</td><td class="num">36.0000%</td></tr>
+<tr><td>영웅</td><td class="num">24.0000%</td></tr>
+<tr><td>전설</td><td class="num">7.4000%</td></tr>
+<tr><td>신화</td><td class="num">0.5500%</td></tr>
+<tr><td>고대</td><td class="num">0.0500%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>장비</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반 5등급</td><td class="num">2.0000%</td></tr>
+<tr><td>일반 4등급</td><td class="num">1.2500%</td></tr>
+<tr><td>일반 3등급</td><td class="num">0.9000%</td></tr>
+<tr><td>일반 2등급</td><td class="num">0.5500%</td></tr>
+<tr><td>일반 1등급</td><td class="num">0.3000%</td></tr>
+<tr><td>고급 5등급</td><td class="num">10.8000%</td></tr>
+<tr><td>고급 4등급</td><td class="num">6.7500%</td></tr>
+<tr><td>고급 3등급</td><td class="num">4.8600%</td></tr>
+<tr><td>고급 2등급</td><td class="num">2.9700%</td></tr>
+<tr><td>고급 1등급</td><td class="num">1.6200%</td></tr>
+<tr><td>희귀 4등급</td><td class="num">18.0000%</td></tr>
+<tr><td>희귀 3등급</td><td class="num">10.8000%</td></tr>
+<tr><td>희귀 2등급</td><td class="num">5.4000%</td></tr>
+<tr><td>희귀 1등급</td><td class="num">1.8000%</td></tr>
+<tr><td>영웅 4등급</td><td class="num">12.0000%</td></tr>
+<tr><td>영웅 3등급</td><td class="num">7.2000%</td></tr>
+<tr><td>영웅 2등급</td><td class="num">3.6000%</td></tr>
+<tr><td>영웅 1등급</td><td class="num">1.2000%</td></tr>
+<tr><td>전설 3등급</td><td class="num">4.4400%</td></tr>
+<tr><td>전설 2등급</td><td class="num">2.2200%</td></tr>
+<tr><td>전설 1등급</td><td class="num">0.7400%</td></tr>
+<tr><td>신화 2등급</td><td class="num">0.4125%</td></tr>
+<tr><td>신화 1등급</td><td class="num">0.1375%</td></tr>
+<tr><td>고대</td><td class="num">0.0500%</td></tr>
+</tbody>
+</table></div>
+<h2 id="s2">스킬 소환</h2>
+<p>플레이 중인 직업의 스킬 20종에서 나옵니다. 스킬 1개의 확률 = 등급 확률 ÷ 그 등급의 스킬 수.</p>
+<h3>스킬 소환 레벨 1 (누적 0회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">60.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td></tr>
+<tr><td>희귀</td><td class="num">8.0000%</td></tr>
+<tr><td>영웅</td><td class="num">2.0000%</td></tr>
+<tr><td>전설</td><td class="num">0.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">15.0000%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">7.5000%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">2.6667%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">0.6667%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">0.0000%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>스킬 소환 레벨 2 (누적 200회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">45.0000%</td></tr>
+<tr><td>고급</td><td class="num">33.0000%</td></tr>
+<tr><td>희귀</td><td class="num">15.0000%</td></tr>
+<tr><td>영웅</td><td class="num">6.0000%</td></tr>
+<tr><td>전설</td><td class="num">1.0000%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">11.2500%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">8.2500%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">5.0000%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">2.0000%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">0.3333%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>스킬 소환 레벨 3 (누적 400회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">35.0000%</td></tr>
+<tr><td>고급</td><td class="num">32.0000%</td></tr>
+<tr><td>희귀</td><td class="num">20.0000%</td></tr>
+<tr><td>영웅</td><td class="num">10.0000%</td></tr>
+<tr><td>전설</td><td class="num">2.6000%</td></tr>
+<tr><td>신화</td><td class="num">0.4000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">8.7500%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">8.0000%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">6.6667%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">3.3333%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">0.8667%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">0.2000%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>스킬 소환 레벨 4 (누적 600회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">25.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td></tr>
+<tr><td>희귀</td><td class="num">25.0000%</td></tr>
+<tr><td>영웅</td><td class="num">14.0000%</td></tr>
+<tr><td>전설</td><td class="num">5.0000%</td></tr>
+<tr><td>신화</td><td class="num">1.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">6.2500%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">7.5000%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">8.3333%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">4.6667%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">1.6667%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">0.5000%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>스킬 소환 레벨 5 (누적 1,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">20.0000%</td></tr>
+<tr><td>고급</td><td class="num">28.0000%</td></tr>
+<tr><td>희귀</td><td class="num">27.0000%</td></tr>
+<tr><td>영웅</td><td class="num">16.0000%</td></tr>
+<tr><td>전설</td><td class="num">7.0000%</td></tr>
+<tr><td>신화</td><td class="num">1.9500%</td></tr>
+<tr><td>고대</td><td class="num">0.0500%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">5.0000%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">7.0000%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">9.0000%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">5.3333%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">2.3333%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">0.9750%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.0500%</td></tr>
+</tbody>
+</table></div>
+<h3>스킬 소환 레벨 6 (누적 1,500회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">15.0000%</td></tr>
+<tr><td>고급</td><td class="num">26.0000%</td></tr>
+<tr><td>희귀</td><td class="num">29.0000%</td></tr>
+<tr><td>영웅</td><td class="num">19.0000%</td></tr>
+<tr><td>전설</td><td class="num">8.5000%</td></tr>
+<tr><td>신화</td><td class="num">2.4000%</td></tr>
+<tr><td>고대</td><td class="num">0.1000%</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">스킬 수</th><th class="num">스킬 1개의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">4</td><td class="num">3.7500%</td></tr>
+<tr><td>고급</td><td class="num">4</td><td class="num">6.5000%</td></tr>
+<tr><td>희귀</td><td class="num">3</td><td class="num">9.6667%</td></tr>
+<tr><td>영웅</td><td class="num">3</td><td class="num">6.3333%</td></tr>
+<tr><td>전설</td><td class="num">3</td><td class="num">2.8333%</td></tr>
+<tr><td>신화</td><td class="num">2</td><td class="num">1.2000%</td></tr>
+<tr><td>고대</td><td class="num">1</td><td class="num">0.1000%</td></tr>
+</tbody>
+</table></div>
+<h2 id="s3">신수 소환</h2>
+<ul>
+<li>소환석으로 합니다. 1회 1개 / 11회 10개</li>
+<li>3차 전직을 마친 기사로 플레이할 때만 소환할 수 있습니다.</li>
+<li>등급을 먼저 뽑고, 그 등급의 신수 중 하나가 같은 확률로 나옵니다. 신수 1종의 확률 = 등급 확률 ÷ 그 등급의 신수 수.</li>
+<li>천장(보장) 제도는 없습니다. 매 회 독립 시행입니다.</li>
+</ul>
+<h3>신수 소환 레벨 1 (누적 0회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">60.0000%</td><td class="num">10</td><td class="num">6.0000%</td></tr>
+<tr><td>고급</td><td class="num">27.0000%</td><td class="num">10</td><td class="num">2.7000%</td></tr>
+<tr><td>희귀</td><td class="num">10.0000%</td><td class="num">9</td><td class="num">1.1111%</td></tr>
+<tr><td>영웅</td><td class="num">2.5000%</td><td class="num">8</td><td class="num">0.3125%</td></tr>
+<tr><td>전설</td><td class="num">0.5000%</td><td class="num">6</td><td class="num">0.0833%</td></tr>
+<tr><td>신화</td><td class="num">0.0000%</td><td class="num">4</td><td class="num">0.0000%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td><td class="num">3</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>신수 소환 레벨 2 (누적 30회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">50.0000%</td><td class="num">10</td><td class="num">5.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td><td class="num">10</td><td class="num">3.0000%</td></tr>
+<tr><td>희귀</td><td class="num">14.0000%</td><td class="num">9</td><td class="num">1.5556%</td></tr>
+<tr><td>영웅</td><td class="num">4.5000%</td><td class="num">8</td><td class="num">0.5625%</td></tr>
+<tr><td>전설</td><td class="num">1.3000%</td><td class="num">6</td><td class="num">0.2167%</td></tr>
+<tr><td>신화</td><td class="num">0.2000%</td><td class="num">4</td><td class="num">0.0500%</td></tr>
+<tr><td>고대</td><td class="num">0.0000%</td><td class="num">3</td><td class="num">0.0000%</td></tr>
+</tbody>
+</table></div>
+<h3>신수 소환 레벨 3 (누적 100회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">40.0000%</td><td class="num">10</td><td class="num">4.0000%</td></tr>
+<tr><td>고급</td><td class="num">31.0000%</td><td class="num">10</td><td class="num">3.1000%</td></tr>
+<tr><td>희귀</td><td class="num">18.0000%</td><td class="num">9</td><td class="num">2.0000%</td></tr>
+<tr><td>영웅</td><td class="num">7.5000%</td><td class="num">8</td><td class="num">0.9375%</td></tr>
+<tr><td>전설</td><td class="num">2.8000%</td><td class="num">6</td><td class="num">0.4667%</td></tr>
+<tr><td>신화</td><td class="num">0.6000%</td><td class="num">4</td><td class="num">0.1500%</td></tr>
+<tr><td>고대</td><td class="num">0.1000%</td><td class="num">3</td><td class="num">0.0333%</td></tr>
+</tbody>
+</table></div>
+<h3>신수 소환 레벨 4 (누적 250회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">30.0000%</td><td class="num">10</td><td class="num">3.0000%</td></tr>
+<tr><td>고급</td><td class="num">30.0000%</td><td class="num">10</td><td class="num">3.0000%</td></tr>
+<tr><td>희귀</td><td class="num">22.0000%</td><td class="num">9</td><td class="num">2.4444%</td></tr>
+<tr><td>영웅</td><td class="num">11.0000%</td><td class="num">8</td><td class="num">1.3750%</td></tr>
+<tr><td>전설</td><td class="num">5.2000%</td><td class="num">6</td><td class="num">0.8667%</td></tr>
+<tr><td>신화</td><td class="num">1.5000%</td><td class="num">4</td><td class="num">0.3750%</td></tr>
+<tr><td>고대</td><td class="num">0.3000%</td><td class="num">3</td><td class="num">0.1000%</td></tr>
+</tbody>
+</table></div>
+<h3>신수 소환 레벨 5 (누적 500회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">22.0000%</td><td class="num">10</td><td class="num">2.2000%</td></tr>
+<tr><td>고급</td><td class="num">27.0000%</td><td class="num">10</td><td class="num">2.7000%</td></tr>
+<tr><td>희귀</td><td class="num">25.0000%</td><td class="num">9</td><td class="num">2.7778%</td></tr>
+<tr><td>영웅</td><td class="num">15.0000%</td><td class="num">8</td><td class="num">1.8750%</td></tr>
+<tr><td>전설</td><td class="num">8.0000%</td><td class="num">6</td><td class="num">1.3333%</td></tr>
+<tr><td>신화</td><td class="num">2.4000%</td><td class="num">4</td><td class="num">0.6000%</td></tr>
+<tr><td>고대</td><td class="num">0.6000%</td><td class="num">3</td><td class="num">0.2000%</td></tr>
+</tbody>
+</table></div>
+<h3>신수 소환 레벨 6 (누적 1,000회부터)</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th class="num">확률</th><th class="num">신수 수</th><th class="num">신수 1종의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="num">15.0000%</td><td class="num">10</td><td class="num">1.5000%</td></tr>
+<tr><td>고급</td><td class="num">24.0000%</td><td class="num">10</td><td class="num">2.4000%</td></tr>
+<tr><td>희귀</td><td class="num">26.0000%</td><td class="num">9</td><td class="num">2.8889%</td></tr>
+<tr><td>영웅</td><td class="num">19.0000%</td><td class="num">8</td><td class="num">2.3750%</td></tr>
+<tr><td>전설</td><td class="num">11.0000%</td><td class="num">6</td><td class="num">1.8333%</td></tr>
+<tr><td>신화</td><td class="num">4.0000%</td><td class="num">4</td><td class="num">1.0000%</td></tr>
+<tr><td>고대</td><td class="num">1.0000%</td><td class="num">3</td><td class="num">0.3333%</td></tr>
+</tbody>
+</table></div>
+<h3>등급별 신수</h3>
+<div class="table"><table>
+<thead><tr><th>등급</th><th>신수</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td>플레어코, 촘퍼, 템페스트, 캔들, 블로섬, 록키, 하운드, 스퀴드, 스파이크, 샌드맨</td></tr>
+<tr><td>고급</td><td>베놈, 크리스탈, 플로터, 링스, 글리치, 스파인, 글레이셔, 볼더, 아이볼, 드래곤호크</td></tr>
+<tr><td>희귀</td><td>핫도그, 트윈헤드, 스네이크, 크랩, 버터독, 레이븐, 스콜피온, 문혼, 로커스트</td></tr>
+<tr><td>영웅</td><td>레이저, 일렉트로, 메가촘퍼, 파이브테일, 롱클로, 스파이키, 플레임윙, 유니샤크</td></tr>
+<tr><td>전설</td><td>록토드, 터스커, 블리자드, 트윈테일, 피닉스, 스카이리저드</td></tr>
+<tr><td>신화</td><td>버드비스트, 빅혼, 빅조, 보어</td></tr>
+<tr><td>고대</td><td>어스라이언, 썬더혼, 스톰클로</td></tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site"><div>
+<a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="support.html">고객 지원</a><a href="rates.html">확률 정보</a>
+<p>프레임엑스 · 대표 김효주 · 사업자등록번호 514-66-00728 · 문의 support@framex-studio.com</p>
+</div></footer>
+</body>
+</html>
